@@ -38,10 +38,11 @@ resources:
     cpu: "2"
     memory: 3Gi
 
-# V8 sizes its heap from the host's memory unless told otherwise, so inside a
-# memory-limited container it keeps growing instead of collecting until the kernel
-# kills it. Keep this below resources.limits.memory.
 nodeOptions: "--max-old-space-size=1024"
+
+runAsUser: 1001
+runAsGroup: 1001
+fsGroup: 1001
 
 # TCP probes on the app port: readiness holds traffic off the pod until it listens
 # again, liveness retires a pod whose process is gone.
@@ -93,16 +94,6 @@ downloads:
 
 library:
   persistent:
-    # If you point this at a volume other workloads also write (e.g. an existing
-    # shared library PVC), read the fsGroup caveat first: the pod-level fsGroup
-    # used in templates/deployment/wytui.yaml applies to EVERY volume in this
-    # pod, so mounting a shared volume makes kubelet re-apply group ownership and
-    # permissions across that whole volume at mount time — including files the
-    # other apps created. Prefer a dedicated volume, or agree on one shared gid
-    # plus 2775 dir / 0664 file conventions with those apps instead of relying on
-    # fsGroup — the app itself never sets an umask or a group-friendly mode (it
-    # mkdirs with the 0755 default), so a group-writable layout has to be
-    # established outside the app.
     existingClaim: ''
     subPath: ''
     size: 10Gi
