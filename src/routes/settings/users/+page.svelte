@@ -60,9 +60,9 @@
 						<span class="suggestion" class:met={/[a-z]/.test(s.newUser.password)}>lowercase</span>
 						<span class="suggestion" class:met={/[A-Z]/.test(s.newUser.password)}>uppercase</span>
 						<span class="suggestion" class:met={/[0-9]/.test(s.newUser.password)}>number</span>
-						<span class="suggestion" class:met={/[^a-zA-Z0-9]/.test(s.newUser.password)}
-							>special character</span
-						>
+						<span class="suggestion" class:met={/[^a-zA-Z0-9]/.test(s.newUser.password)}>
+							special character
+						</span>
 					</div>
 				{/if}
 			</div>
@@ -129,9 +129,9 @@
 									value={s.userQuotaDisplay(user)}
 									oninput={(e) => (s.userQuotaDrafts[user.id] = e.currentTarget.value)}
 								/>
-								<button class="btn btn-secondary btn-sm" onclick={() => s.saveUserQuota(user)}
-									>Save</button
-								>
+								<button class="btn btn-secondary btn-sm" onclick={() => s.saveUserQuota(user)}>
+									Save
+								</button>
 							</div>
 						</div>
 					</div>

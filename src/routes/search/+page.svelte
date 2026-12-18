@@ -1,20 +1,18 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import LibrarySearch from '$lib/components/search/LibrarySearch.svelte';
 	import YouTubeSearch from '$lib/components/search/YouTubeSearch.svelte';
 
 	type Tab = 'library' | 'youtube';
 
-	const tab = $derived<Tab>(
-		$page.url.searchParams.get('tab') === 'youtube' ? 'youtube' : 'library',
-	);
+	const tab = $derived<Tab>(page.url.searchParams.get('tab') === 'youtube' ? 'youtube' : 'library');
 
 	function selectTab(next: Tab) {
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		if (next === 'library') url.searchParams.delete('tab');
 		else url.searchParams.set('tab', next);
-		goto(`${url.pathname}${url.search}`, { replaceState: true, keepFocus: true, noScroll: true });
+		goto(`${url.pathname}${url.search}`, { replaceState: true, reset: false });
 	}
 </script>
 

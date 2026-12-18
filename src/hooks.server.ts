@@ -7,7 +7,8 @@ import {
 } from '$lib/server/auth';
 import { jobScheduler } from '$lib/server/jobs/scheduler';
 import { ensureDefaults } from '$lib/server/init';
-import { redirect, type Handle, error } from '@sveltejs/kit';
+import { redirect, error } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { prisma } from '$lib/server/db';
 import { randomBytes } from 'crypto';
 import { isCsrfExempt, validateCsrfToken, isExtensionAllowedPath } from '$lib/server/csrf';

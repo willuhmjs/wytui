@@ -3,7 +3,7 @@
 	import { onSSEEvent } from '$lib/stores/sse.svelte';
 
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { showConfirm } from '$lib/stores/modal.svelte';
 	import { addToast } from '$lib/stores/toast.svelte';
 	import { csrfFetch } from '$lib/utils/fetch';
@@ -30,7 +30,7 @@
 	let downloadingItems = $state(new Set<string>());
 	let downloadingAll = $state(false);
 
-	let playlistId = $derived($page.params.id);
+	let playlistId = $derived(page.params.id);
 	let pendingCount = $derived(playlist?.items?.filter((i: any) => !i.download).length ?? 0);
 	let hasDownloaded = $derived(playlist?.items?.some((i: any) => i.downloadId) ?? false);
 
@@ -378,10 +378,11 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path
-								d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-							/></svg
 						>
+							<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path
+								d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+							/>
+						</svg>
 					</button>
 					<button
 						class="btn btn-sm btn-icon btn-danger"
@@ -401,8 +402,10 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+								class="spin"
 							>
+								<path d="M21 12a9 9 0 1 1-6.219-8.56" />
+							</svg>
 						{:else}
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -414,10 +417,11 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								><polyline points="3 6 5 6 21 6" /><path
-									d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-								/></svg
 							>
+								<polyline points="3 6 5 6 21 6" /><path
+									d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+								/>
+							</svg>
 						{/if}
 					</button>
 				</div>
@@ -476,8 +480,9 @@
 									fill="none"
 									stroke="currentColor"
 									stroke-width="2.5"
-									><polyline points="17 11 12 6 7 11" /><polyline points="17 18 12 13 7 18" /></svg
 								>
+									<polyline points="17 11 12 6 7 11" /><polyline points="17 18 12 13 7 18" />
+								</svg>
 							</button>
 							<button
 								class="reorder-btn"
@@ -491,8 +496,10 @@
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
-									stroke-width="2.5"><polyline points="18 15 12 9 6 15" /></svg
+									stroke-width="2.5"
 								>
+									<polyline points="18 15 12 9 6 15" />
+								</svg>
 							</button>
 							<button
 								class="reorder-btn"
@@ -506,8 +513,10 @@
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
-									stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg
+									stroke-width="2.5"
 								>
+									<polyline points="6 9 12 15 18 9" />
+								</svg>
 							</button>
 							<button
 								class="reorder-btn"
@@ -522,8 +531,9 @@
 									fill="none"
 									stroke="currentColor"
 									stroke-width="2.5"
-									><polyline points="7 6 12 11 17 6" /><polyline points="7 13 12 18 17 13" /></svg
 								>
+									<polyline points="7 6 12 11 17 6" /><polyline points="7 13 12 18 17 13" />
+								</svg>
 							</button>
 						</div>
 						{#if item.download}
@@ -601,8 +611,9 @@
 									stroke-width="2"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg
 								>
+									<line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+								</svg>
 							</button>
 						</div>
 					</div>

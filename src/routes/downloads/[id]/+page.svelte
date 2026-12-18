@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { showConfirm } from '$lib/stores/modal.svelte';
 	import { addToast } from '$lib/stores/toast.svelte';
@@ -283,7 +283,7 @@
 
 	// Use ?t= query param for subtitle timestamp linking, fallback to watch progress
 	let urlStartTime = $derived(() => {
-		const t = $page.url.searchParams.get('t');
+		const t = page.url.searchParams.get('t');
 		return t ? parseFloat(t) : null;
 	});
 
@@ -335,9 +335,9 @@
 						← Prev
 					</a>
 				{/if}
-				<span class="playlist-position"
-					>{data.playlistContext.currentPosition} / {data.playlistContext.totalItems}</span
-				>
+				<span class="playlist-position">
+					{data.playlistContext.currentPosition} / {data.playlistContext.totalItems}
+				</span>
 				{#if data.playlistContext.nextDownloadId}
 					<a
 						href="/downloads/{data.playlistContext.nextDownloadId}?playlist={data.playlistContext
@@ -433,9 +433,9 @@
 				<h1 class="title">{download.title || 'Untitled'}</h1>
 
 				{#if download.uploader}
-					<a href="/channels/{encodeURIComponent(download.uploader)}" class="uploader-link"
-						>{download.uploader}</a
-					>
+					<a href="/channels/{encodeURIComponent(download.uploader)}" class="uploader-link">
+						{download.uploader}
+					</a>
 				{/if}
 			{/if}
 
@@ -654,9 +654,9 @@
 			<div class="source-url">
 				<span class="meta-label">Source</span>
 				<div class="url-row">
-					<a href={download.url} target="_blank" rel="noopener noreferrer" class="url-link"
-						>{download.url}</a
-					>
+					<a href={download.url} target="_blank" rel="noopener noreferrer" class="url-link">
+						{download.url}
+					</a>
 					<button
 						class="copy-url-btn"
 						class:copied={urlCopied}
@@ -664,21 +664,21 @@
 						title={urlCopied ? 'Copied!' : 'Copy source URL'}
 					>
 						{#if urlCopied}
-							<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"
-								><path
+							<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+								<path
 									fill-rule="evenodd"
 									d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
 									clip-rule="evenodd"
-								/></svg
-							>
+								/>
+							</svg>
 						{:else}
-							<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"
-								><path
+							<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+								<path
 									fill-rule="evenodd"
 									d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 00.75-.75v-4a.75.75 0 011.5 0v4A2.25 2.25 0 0112.75 17h-8.5A2.25 2.25 0 012 14.75v-8.5A2.25 2.25 0 014.25 4h5a.75.75 0 010 1.5h-5zm4.03-.78a.75.75 0 011.06 0L15 10.38V7.75a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h2.63L8.28 5.78a.75.75 0 010-1.06z"
 									clip-rule="evenodd"
-								/></svg
-							>
+								/>
+							</svg>
 						{/if}
 					</button>
 				</div>
@@ -762,9 +762,9 @@
 									</svg>
 								</div>
 								<span class="task-type">{TASK_LABELS[task.type] || task.type}</span>
-								<span class="task-status-badge task-status-{task.status}"
-									>{task.status.replace('_', ' ')}</span
-								>
+								<span class="task-status-badge task-status-{task.status}">
+									{task.status.replace('_', ' ')}
+								</span>
 							</div>
 							{#if task.status === 'in_progress' && task.progress != null}
 								<div class="task-progress-bar">
@@ -797,8 +797,10 @@
 			<h3 class="similar-heading">
 				More from <a
 					href="/channels/{encodeURIComponent(download.uploader ?? '')}"
-					class="similar-channel-link">{download.uploader}</a
+					class="similar-channel-link"
 				>
+					{download.uploader}
+				</a>
 			</h3>
 			<div class="similar-grid">
 				{#each data.similar as item}

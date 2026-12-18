@@ -100,11 +100,11 @@
 		/>
 		{#if query}
 			<button class="search-clear" aria-label="Clear search" onclick={() => (query = '')}>
-				<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"
-					><path
+				<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+					<path
 						d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
-					/></svg
-				>
+					/>
+				</svg>
 			</button>
 		{/if}
 	</div>
@@ -189,9 +189,9 @@
 					<div class="result-thumbnail">
 						<img src={result.thumbnail} alt={result.title || 'Thumbnail'} />
 						{#if result.duration}
-							<span class="duration-badge" aria-label="Duration {formatDuration(result.duration)}"
-								>{formatDuration(result.duration)}</span
-							>
+							<span class="duration-badge" aria-label="Duration {formatDuration(result.duration)}">
+								{formatDuration(result.duration)}
+							</span>
 						{/if}
 					</div>
 				{:else}
@@ -208,9 +208,9 @@
 							<path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
 						</svg>
 						{#if result.duration}
-							<span class="duration-badge" aria-label="Duration {formatDuration(result.duration)}"
-								>{formatDuration(result.duration)}</span
-							>
+							<span class="duration-badge" aria-label="Duration {formatDuration(result.duration)}">
+								{formatDuration(result.duration)}
+							</span>
 						{/if}
 					</div>
 				{/if}

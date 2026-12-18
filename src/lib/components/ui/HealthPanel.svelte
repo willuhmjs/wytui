@@ -171,11 +171,11 @@
 							<div class="progress-section">
 								<div class="progress-header">
 									<span class="stat-label">Your Cache</span>
-									<span class="stat-detail"
-										>{formatBytes(data.storage.cache.usedBytes)} / {formatBytes(
+									<span class="stat-detail">
+										{formatBytes(data.storage.cache.usedBytes)} / {formatBytes(
 											data.storage.cache.quotaBytes,
-										)}</span
-									>
+										)}
+									</span>
 								</div>
 								<div class="health-progress">
 									<div
@@ -190,11 +190,11 @@
 								<div class="progress-section">
 									<div class="progress-header">
 										<span class="stat-label">Disk</span>
-										<span class="stat-detail"
-											>{formatBytes(data.storage.disk.usedBytes)} / {formatBytes(
+										<span class="stat-detail">
+											{formatBytes(data.storage.disk.usedBytes)} / {formatBytes(
 												data.storage.disk.totalBytes,
-											)}</span
-										>
+											)}
+										</span>
 									</div>
 									<div class="health-progress">
 										<div
@@ -211,23 +211,23 @@
 									{#if data.storage.library.video}
 										<div class="stat-row">
 											<span class="stat-label"><i class="bi bi-film"></i> Video Library</span>
-											<span class="stat-detail"
-												>{data.storage.library.video.count} files &middot; {formatBytes(
+											<span class="stat-detail">
+												{data.storage.library.video.count} files &middot; {formatBytes(
 													data.storage.library.video.usedBytes,
-												)}</span
-											>
+												)}
+											</span>
 										</div>
 									{/if}
 									{#if data.storage.library.music}
 										<div class="stat-row">
-											<span class="stat-label"
-												><i class="bi bi-music-note-beamed"></i> Music Library</span
-											>
-											<span class="stat-detail"
-												>{data.storage.library.music.count} files &middot; {formatBytes(
+											<span class="stat-label">
+												<i class="bi bi-music-note-beamed"></i> Music Library
+											</span>
+											<span class="stat-detail">
+												{data.storage.library.music.count} files &middot; {formatBytes(
 													data.storage.library.music.usedBytes,
-												)}</span
-											>
+												)}
+											</span>
 										</div>
 									{/if}
 								</div>
@@ -266,17 +266,17 @@
 							<div class="card-title"><i class="bi bi-arrow-repeat"></i> Automations</div>
 							<div class="stat-row">
 								<span class="stat-label">Subscriptions</span>
-								<span class="stat-value"
-									>{data.subscriptions.active}
-									<span class="stat-dim">/ {data.subscriptions.total}</span></span
-								>
+								<span class="stat-value">
+									{data.subscriptions.active}
+									<span class="stat-dim">/ {data.subscriptions.total}</span>
+								</span>
 							</div>
 							<div class="stat-row">
 								<span class="stat-label">Monitors</span>
-								<span class="stat-value"
-									>{data.monitors.enabled}
-									<span class="stat-dim">/ {data.monitors.total}</span></span
-								>
+								<span class="stat-value">
+									{data.monitors.enabled}
+									<span class="stat-dim">/ {data.monitors.total}</span>
+								</span>
 							</div>
 							{#if data.monitors.live > 0}
 								<div class="stat-row">

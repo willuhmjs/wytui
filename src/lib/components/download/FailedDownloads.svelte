@@ -254,9 +254,9 @@
 					<path d="M4 6l4 4 4-4" />
 				</svg>
 				<span class="failed-title">
-					Failed <span class="failed-count"
-						>({failedDownloads.length}{hasMoreFailed ? '+' : ''})</span
-					>
+					Failed <span class="failed-count">
+						({failedDownloads.length}{hasMoreFailed ? '+' : ''})
+					</span>
 				</span>
 			</button>
 			{#if failedDownloads.length > 0}

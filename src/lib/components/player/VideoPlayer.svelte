@@ -1094,8 +1094,9 @@
 					<path d="M10 15l5-3-5-3v6z" fill="currentColor" stroke="none" />
 				</svg>
 				Skip Sponsors
-				{#if autoSkipEnabled}<span class="ctx-check"><CheckIcon width={14} height={14} /></span
-					>{/if}
+				{#if autoSkipEnabled}<span class="ctx-check">
+						<CheckIcon width={14} height={14} />
+					</span>{/if}
 			</button>
 			{#if downloadId}
 				<button

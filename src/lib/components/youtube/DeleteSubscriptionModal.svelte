@@ -105,18 +105,18 @@
 					<input type="checkbox" bind:checked={deleteCache} disabled={deleting} />
 					<span class="option-text">
 						<span class="option-title">Also delete cached videos</span>
-						<span class="option-hint"
-							>Videos still sitting in the download cache, with their sidecars.</span
-						>
+						<span class="option-hint">
+							Videos still sitting in the download cache, with their sidecars.
+						</span>
 					</span>
 				</label>
 				<label class="option">
 					<input type="checkbox" bind:checked={deleteLibrary} disabled={deleting} />
 					<span class="option-text">
 						<span class="option-title">Also delete library videos</span>
-						<span class="option-hint"
-							>Promoted media in the library folder, with artwork and .nfo sidecars.</span
-						>
+						<span class="option-hint">
+							Promoted media in the library folder, with artwork and .nfo sidecars.
+						</span>
 					</span>
 				</label>
 				<p class="warning">

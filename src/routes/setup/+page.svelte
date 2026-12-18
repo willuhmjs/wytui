@@ -108,9 +108,9 @@
 						<span class="suggestion" class:met={/[a-z]/.test(password)}>lowercase</span>
 						<span class="suggestion" class:met={/[A-Z]/.test(password)}>uppercase</span>
 						<span class="suggestion" class:met={/[0-9]/.test(password)}>number</span>
-						<span class="suggestion" class:met={/[^a-zA-Z0-9]/.test(password)}
-							>special character</span
-						>
+						<span class="suggestion" class:met={/[^a-zA-Z0-9]/.test(password)}>
+							special character
+						</span>
 					</div>
 				{/if}
 			</div>

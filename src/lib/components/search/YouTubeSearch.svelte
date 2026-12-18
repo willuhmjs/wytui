@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { addToast } from '$lib/stores/toast.svelte';
 	import { csrfFetch } from '$lib/utils/fetch';
@@ -25,14 +25,14 @@
 	// a hand-edited `?type=foo` must not leave the <select> unmatched or send an
 	// invalid filter to the API.
 	function pickParam<T extends string>(key: string, valid: readonly T[], fallback: T): T {
-		const raw = $page.url.searchParams.get(key);
+		const raw = page.url.searchParams.get(key);
 		return raw && valid.includes(raw as T) ? (raw as T) : fallback;
 	}
 
 	// Input state is separate from the committed query: typing must not trigger
 	// a search, because each one spawns a 3-7s yt-dlp process.
-	let input = $state($page.url.searchParams.get('q') ?? '');
-	let query = $state($page.url.searchParams.get('q') ?? '');
+	let input = $state(page.url.searchParams.get('q') ?? '');
+	let query = $state(page.url.searchParams.get('q') ?? '');
 	let type = $state<ResultType>(pickParam('type', TYPES, 'video'));
 	let sort = $state<Sort>(pickParam('sort', SORTS, 'relevance'));
 	let uploadDate = $state<UploadDate>(pickParam('uploadDate', UPLOAD_DATES, 'any'));
@@ -207,7 +207,7 @@
 
 	/** Mirror the current search into the URL so it is linkable and reload-safe. */
 	function syncUrl() {
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		const set = (k: string, v: string, dflt: string) =>
 			v && v !== dflt ? url.searchParams.set(k, v) : url.searchParams.delete(k);
 		set('q', query, '');
@@ -218,8 +218,7 @@
 		url.searchParams.set('tab', 'youtube');
 		goto(`${url.pathname}${url.search}`, {
 			replaceState: true,
-			keepFocus: true,
-			noScroll: true,
+			reset: false,
 		});
 	}
 

@@ -168,9 +168,9 @@
 						{/if}
 					</div>
 					<span class="channel-list-name">{channel.name}</span>
-					<span class="channel-list-count"
-						>{channel.count} video{channel.count !== 1 ? 's' : ''}</span
-					>
+					<span class="channel-list-count">
+						{channel.count} video{channel.count !== 1 ? 's' : ''}
+					</span>
 				</button>
 			{/each}
 		</div>

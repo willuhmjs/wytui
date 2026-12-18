@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { navigating } from '$app/stores';
+	import { navigating } from '$app/state';
 	import { connectSSE, disconnectSSE, getSSEState, onSSEEvent } from '$lib/stores/sse.svelte';
 	import { addToast } from '$lib/stores/toast.svelte';
 	import { csrfFetch } from '$lib/utils/fetch';
@@ -97,7 +97,7 @@
 			<!-- Empty header bar for spacing -->
 		</header>
 
-		{#if $navigating}
+		{#if navigating}
 			<div class="nav-progress">
 				<div class="nav-progress-bar"></div>
 			</div>
@@ -141,8 +141,10 @@
 					href="https://github.com/willuhmjs/wytui"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="footer-link">GitHub</a
+					class="footer-link"
 				>
+					GitHub
+				</a>
 			</div>
 		</footer>
 	</div>

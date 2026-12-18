@@ -69,9 +69,9 @@
 
 <div class="subscription-config">
 	<div class="form-group">
-		<label for="sub-profile"
-			>Download Profile <span class="required-asterisk" aria-label="required">*</span></label
-		>
+		<label for="sub-profile">
+			Download Profile <span class="required-asterisk" aria-label="required">*</span>
+		</label>
 		<select
 			id="sub-profile"
 			value={selectedProfileId}

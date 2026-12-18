@@ -354,11 +354,11 @@
 		>
 			<div class="select-checkbox" class:checked={selected}>
 				{#if selected}
-					<svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"
-						><path
+					<svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12">
+						<path
 							d="M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2.5-2.5a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z"
-						/></svg
-					>
+						/>
+					</svg>
 				{/if}
 			</div>
 		</button>
@@ -379,9 +379,9 @@
 			{/if}
 			{#if !showPreview && download.status === 'COMPLETED'}
 				<div class="play-overlay">
-					<svg viewBox="0 0 24 24" fill="white" width="36" height="36"
-						><path d="M8 5v14l11-7z" /></svg
-					>
+					<svg viewBox="0 0 24 24" fill="white" width="36" height="36">
+						<path d="M8 5v14l11-7z" />
+					</svg>
 				</div>
 			{/if}
 			{#if showPreview}
@@ -415,13 +415,14 @@
 							stroke-linejoin="round"
 							width="16"
 							height="16"
-							><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line
+						>
+							<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line
 								x1="23"
 								y1="9"
 								x2="17"
 								y2="15"
-							/><line x1="17" y1="9" x2="23" y2="15" /></svg
-						>
+							/><line x1="17" y1="9" x2="23" y2="15" />
+						</svg>
 					{:else}
 						<svg
 							viewBox="0 0 24 24"
@@ -432,10 +433,11 @@
 							stroke-linejoin="round"
 							width="16"
 							height="16"
-							><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path
-								d="M19.07 4.93a10 10 0 0 1 0 14.14"
-							/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /></svg
 						>
+							<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path
+								d="M19.07 4.93a10 10 0 0 1 0 14.14"
+							/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+						</svg>
 					{/if}
 				</button>
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -462,21 +464,21 @@
 					title={copied ? 'Copied!' : 'Copy source URL'}
 				>
 					{#if copied}
-						<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"
-							><path
+						<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+							<path
 								fill-rule="evenodd"
 								d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else}
-						<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"
-							><path
+						<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+							<path
 								fill-rule="evenodd"
 								d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 00.75-.75v-4a.75.75 0 011.5 0v4A2.25 2.25 0 0112.75 17h-8.5A2.25 2.25 0 012 14.75v-8.5A2.25 2.25 0 014.25 4h5a.75.75 0 010 1.5h-5zm4.03-.78a.75.75 0 011.06 0L15 10.38V7.75a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h2.63L8.28 5.78a.75.75 0 010-1.06z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{/if}
 				</button>
 				{#if mediaType}
@@ -492,37 +494,37 @@
 				{/if}
 				<span class="status-icon" title={getDownloadStatusLabel(download.status)}>
 					{#if download.status === 'COMPLETED'}
-						<svg viewBox="0 0 20 20" fill="var(--color-status-success)" width="18" height="18"
-							><path
+						<svg viewBox="0 0 20 20" fill="var(--color-status-success)" width="18" height="18">
+							<path
 								fill-rule="evenodd"
 								d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'FAILED'}
-						<svg viewBox="0 0 20 20" fill="var(--color-status-error)" width="18" height="18"
-							><path
+						<svg viewBox="0 0 20 20" fill="var(--color-status-error)" width="18" height="18">
+							<path
 								fill-rule="evenodd"
 								d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'CANCELLED'}
-						<svg viewBox="0 0 20 20" fill="var(--color-text-tertiary)" width="18" height="18"
-							><path
+						<svg viewBox="0 0 20 20" fill="var(--color-text-tertiary)" width="18" height="18">
+							<path
 								fill-rule="evenodd"
 								d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'DOWNLOADING'}
-						<svg viewBox="0 0 20 20" fill="var(--color-accent-primary)" width="18" height="18"
-							><path
+						<svg viewBox="0 0 20 20" fill="var(--color-accent-primary)" width="18" height="18">
+							<path
 								d="M10 2a.75.75 0 01.75.75v5.59l1.95-2.1a.75.75 0 111.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0L6.2 7.26a.75.75 0 011.1-1.02l1.95 2.1V2.75A.75.75 0 0110 2z"
 							/><path
 								d="M5.273 4.5a1.25 1.25 0 00-1.205.918l-1.523 5.52c-.006.02-.01.041-.015.062H6a1.25 1.25 0 011.173.82l.243.693a.25.25 0 00.235.164h4.698a.25.25 0 00.234-.164l.244-.693A1.25 1.25 0 0114 11h3.47a1.318 1.318 0 00-.015-.062l-1.523-5.52a1.25 1.25 0 00-1.205-.918h-.558a.75.75 0 010-1.5h.558a2.75 2.75 0 012.651 2.019l1.523 5.52c.066.239.099.485.099.733V15a2 2 0 01-2 2H3a2 2 0 01-2-2v-3.228c0-.248.033-.494.099-.733l1.523-5.52A2.75 2.75 0 015.273 3.5h.558a.75.75 0 010 1.5h-.558z"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'PROCESSING'}
 						<svg
 							viewBox="0 0 20 20"
@@ -530,12 +532,13 @@
 							width="18"
 							height="18"
 							class="spin"
-							><path
+						>
+							<path
 								fill-rule="evenodd"
 								d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.28a.75.75 0 00-.75.75v3.955a.75.75 0 001.5 0v-2.173l.207.208a7 7 0 0011.675-3.143.75.75 0 00-1.6-.252zm-1.699-7.339a7 7 0 00-11.675 3.143.75.75 0 001.6.252 5.5 5.5 0 019.201-2.466l.312.311H10.62a.75.75 0 100 1.5h3.953a.75.75 0 00.75-.75V2.12a.75.75 0 00-1.5 0v2.173l-.208-.208z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'FETCHING_INFO'}
 						<svg
 							viewBox="0 0 20 20"
@@ -543,28 +546,29 @@
 							width="18"
 							height="18"
 							class="spin"
-							><path
+						>
+							<path
 								fill-rule="evenodd"
 								d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.28a.75.75 0 00-.75.75v3.955a.75.75 0 001.5 0v-2.173l.207.208a7 7 0 0011.675-3.143.75.75 0 00-1.6-.252zm-1.699-7.339a7 7 0 00-11.675 3.143.75.75 0 001.6.252 5.5 5.5 0 019.201-2.466l.312.311H10.62a.75.75 0 100 1.5h3.953a.75.75 0 00.75-.75V2.12a.75.75 0 00-1.5 0v2.173l-.208-.208z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'PENDING'}
-						<svg viewBox="0 0 20 20" fill="var(--color-text-tertiary)" width="18" height="18"
-							><path
+						<svg viewBox="0 0 20 20" fill="var(--color-text-tertiary)" width="18" height="18">
+							<path
 								fill-rule="evenodd"
 								d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{:else if download.status === 'DELETED'}
-						<svg viewBox="0 0 20 20" fill="var(--color-text-tertiary)" width="18" height="18"
-							><path
+						<svg viewBox="0 0 20 20" fill="var(--color-text-tertiary)" width="18" height="18">
+							<path
 								fill-rule="evenodd"
 								d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
 								clip-rule="evenodd"
-							/></svg
-						>
+							/>
+						</svg>
 					{/if}
 				</span>
 			</div>

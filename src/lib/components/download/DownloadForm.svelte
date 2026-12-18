@@ -1627,13 +1627,13 @@
 		{#if playlistProgress}
 			<div class="playlist-progress">
 				<div class="playlist-progress-header">
-					<span class="playlist-progress-title"
-						>Importing: {playlistProgress.playlistTitle || 'Playlist'}</span
-					>
+					<span class="playlist-progress-title">
+						Importing: {playlistProgress.playlistTitle || 'Playlist'}
+					</span>
 					{#if playlistProgress.total && playlistProgress.current}
-						<span class="playlist-progress-count"
-							>{playlistProgress.current} / {playlistProgress.total}</span
-						>
+						<span class="playlist-progress-count">
+							{playlistProgress.current} / {playlistProgress.total}
+						</span>
 					{/if}
 				</div>
 				{#if playlistProgress.total}
@@ -1676,8 +1676,10 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+							class="spin"
 						>
+							<path d="M21 12a9 9 0 1 1-6.219-8.56" />
+						</svg>
 						Downloading...
 					{:else}
 						Download Single
@@ -1700,8 +1702,10 @@
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+							class="spin"
 						>
+							<path d="M21 12a9 9 0 1 1-6.219-8.56" />
+						</svg>
 						Importing...
 					{:else}
 						Import Playlist
@@ -1721,8 +1725,10 @@
 						stroke-width="2"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+						class="spin"
 					>
+						<path d="M21 12a9 9 0 1 1-6.219-8.56" />
+					</svg>
 					Downloading...
 				{:else}
 					Download

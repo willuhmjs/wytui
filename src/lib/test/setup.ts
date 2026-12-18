@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 
 // Mock SvelteKit modules
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	browser: true,
 	dev: true,
 	building: false,
@@ -19,14 +19,16 @@ vi.mock('$app/navigation', () => ({
 	disableScrollHandling: vi.fn(),
 }));
 
-vi.mock('$app/stores', () => ({
+vi.mock('$app/state', () => ({
 	page: {
-		subscribe: vi.fn(),
+		url: new URL('http://localhost/'),
+		params: {},
+		data: {},
+		state: {},
+		status: 200,
+		error: null,
+		route: { id: null },
 	},
-	navigating: {
-		subscribe: vi.fn(),
-	},
-	updated: {
-		subscribe: vi.fn(),
-	},
+	navigating: { from: null, to: null },
+	updated: { check: () => false },
 }));

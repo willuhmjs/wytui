@@ -919,22 +919,25 @@
 													class:active={editSubOptions.sponsorblock}
 													onclick={() =>
 														(editSubOptions.sponsorblock = !editSubOptions.sponsorblock)}
-													>SponsorBlock</button
 												>
+													SponsorBlock
+												</button>
 												<button
 													type="button"
 													class="option-chip"
 													class:active={editSubOptions.subtitles}
 													onclick={() => (editSubOptions.subtitles = !editSubOptions.subtitles)}
-													>Subtitles</button
 												>
+													Subtitles
+												</button>
 												<button
 													type="button"
 													class="option-chip"
 													class:active={editSubOptions.metadata}
 													onclick={() => (editSubOptions.metadata = !editSubOptions.metadata)}
-													>Metadata</button
 												>
+													Metadata
+												</button>
 											</div>
 										</div>
 										<div class="actions">
@@ -984,14 +987,17 @@
 										{#if sub.saveToLibrary}
 											<span class="library-tag">Library</span>
 										{/if}
-										{#if sub.excludeShorts}<span class="option-tag">No Shorts</span
-											>{/if}{#if sub.maxDurationSeconds}
+										{#if sub.excludeShorts}<span class="option-tag">
+												No Shorts
+											</span>{/if}{#if sub.maxDurationSeconds}
 											<span
 												class="option-tag"
 												title="Skips videos longer than {formatDurationLimit(
 													sub.maxDurationSeconds,
-												)}">≤{formatDurationLimit(sub.maxDurationSeconds)}</span
+												)}"
 											>
+												≤{formatDurationLimit(sub.maxDurationSeconds)}
+											</span>
 										{/if}{#if hasSponsorBlock(sub.customFlags)}
 											<span class="option-tag">SB</span>
 										{/if}
@@ -1041,8 +1047,10 @@
 													stroke-width="2"
 													stroke-linecap="round"
 													stroke-linejoin="round"
-													class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+													class="spin"
 												>
+													<path d="M21 12a9 9 0 1 1-6.219-8.56" />
+												</svg>
 												Checking
 											{:else}
 												<svg
@@ -1055,10 +1063,11 @@
 													stroke-width="2"
 													stroke-linecap="round"
 													stroke-linejoin="round"
-													><polyline points="23 4 23 10 17 10" /><path
-														d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"
-													/></svg
 												>
+													<polyline points="23 4 23 10 17 10" /><path
+														d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"
+													/>
+												</svg>
 												Check
 											{/if}
 										</button>
@@ -1078,10 +1087,11 @@
 												stroke-width="2"
 												stroke-linecap="round"
 												stroke-linejoin="round"
-												><path
-													d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-												/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg
 											>
+												<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path
+													d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+												/>
+											</svg>
 											Edit
 										</button>
 										<button
@@ -1101,13 +1111,14 @@
 													stroke-width="2"
 													stroke-linecap="round"
 													stroke-linejoin="round"
-													><rect x="6" y="4" width="4" height="16" /><rect
+												>
+													<rect x="6" y="4" width="4" height="16" /><rect
 														x="14"
 														y="4"
 														width="4"
 														height="16"
-													/></svg
-												>
+													/>
+												</svg>
 												Pause
 											{:else}
 												<svg
@@ -1119,8 +1130,10 @@
 													stroke="currentColor"
 													stroke-width="2"
 													stroke-linecap="round"
-													stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg
+													stroke-linejoin="round"
 												>
+													<polygon points="5 3 19 12 5 21 5 3" />
+												</svg>
 												Resume
 											{/if}
 										</button>
@@ -1141,10 +1154,11 @@
 												stroke-width="2"
 												stroke-linecap="round"
 												stroke-linejoin="round"
-												><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
-													points="7 10 12 15 17 10"
-												/><line x1="12" y1="15" x2="12" y2="3" /></svg
 											>
+												<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
+													points="7 10 12 15 17 10"
+												/><line x1="12" y1="15" x2="12" y2="3" />
+											</svg>
 											{showBackfillMenu === sub.id ? 'Close' : 'Backfill'}
 										</button>
 										<button
@@ -1163,10 +1177,11 @@
 												stroke-width="2"
 												stroke-linecap="round"
 												stroke-linejoin="round"
-												><polyline points="3 6 5 6 21 6" /><path
-													d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-												/></svg
 											>
+												<polyline points="3 6 5 6 21 6" /><path
+													d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+												/>
+											</svg>
 											Delete
 										</button>
 									</div>

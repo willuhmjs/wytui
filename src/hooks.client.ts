@@ -1,14 +1,12 @@
-import type { HandleFetch } from '@sveltejs/kit';
-import { page } from '$app/stores';
-import { get } from 'svelte/store';
+import type { HandleFetch } from '@sveltejs/kit/hooks';
+import { page } from '$app/state';
 
 /**
  * Client-side hook to automatically inject CSRF token into fetch requests
  */
 export const handleFetch: HandleFetch = async ({ request, fetch }) => {
-	// Get CSRF token from page store
-	const pageData = get(page);
-	const csrfToken = pageData?.data?.csrfToken;
+	// Get CSRF token from page state
+	const csrfToken = page.data?.csrfToken;
 
 	// Only add CSRF token for state-changing methods to same-origin requests
 	if (

@@ -1,5 +1,4 @@
-import { page } from '$app/stores';
-import { get } from 'svelte/store';
+import { page } from '$app/state';
 
 export type FetchErrorType = 'network' | 'timeout' | 'server' | 'client' | 'parse' | 'unknown';
 
@@ -88,7 +87,7 @@ function sleep(ms: number): Promise<void> {
  */
 function applyCsrf<T extends RequestInit>(options?: T): T {
 	const merged = { ...(options ?? ({} as T)) };
-	const csrfToken = get(page).data?.csrfToken;
+	const csrfToken = page.data?.csrfToken;
 
 	if (csrfToken && merged.method && !['GET', 'HEAD', 'OPTIONS'].includes(merged.method)) {
 		merged.headers = {

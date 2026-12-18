@@ -134,8 +134,10 @@
 						onclick={(e) => {
 							e.stopPropagation();
 							select(option.value);
-						}}>{option.label}</button
+						}}
 					>
+						{option.label}
+					</button>
 				{/each}
 				{#if visibleOptions.length === 0}
 					<div class="empty">{emptyText}</div>

@@ -1737,8 +1737,9 @@ Create `src/lib/components/search/YouTubeVideoResult.svelte`:
 		<div class="meta">
 			{#if result.uploader}
 				<span class="uploader">
-					{result.uploader}{#if result.verified}<span class="verified" title="Verified">✓</span
-						>{/if}
+					{result.uploader}{#if result.verified}<span class="verified" title="Verified">
+							✓
+						</span>{/if}
 				</span>
 			{/if}
 			{#if result.viewCount}

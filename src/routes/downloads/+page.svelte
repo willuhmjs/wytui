@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { csrfFetch, safeFetchJson, isFetchError, type FetchError } from '$lib/utils/fetch';
 	import DownloadForm from '$lib/components/download/DownloadForm.svelte';
@@ -67,7 +67,7 @@
 
 	// Deep link from a channel page: apply the uploader before the first load so
 	// the initial request is already the filtered one.
-	const uploaderParam = $page.url.searchParams.get('uploader');
+	const uploaderParam = page.url.searchParams.get('uploader');
 	if (uploaderParam) channelFilter = uploaderParam;
 
 	function flashBulkSuccess() {
@@ -780,15 +780,14 @@
 									<span
 										class="cache-usage-tooltip"
 										data-tooltip="Downloads are stored in a temporary cache. When the cache fills up, the oldest downloads are automatically removed to free space. Save to Library to keep downloads permanently."
-										>?</span
 									>
+										?
+									</span>
 								</div>
 								<div class="cache-usage-right">
-									<span class="cache-usage-value"
-										>{formatBytes(cacheUsage.usedBytes)} / {formatBytes(
-											cacheUsage.quotaBytes,
-										)}</span
-									>
+									<span class="cache-usage-value">
+										{formatBytes(cacheUsage.usedBytes)} / {formatBytes(cacheUsage.quotaBytes)}
+									</span>
 									{#if Number(cacheUsage.usedBytes) > 0}
 										<button
 											class="btn btn-sm btn-secondary cache-clear-btn"
@@ -808,8 +807,10 @@
 													stroke-width="2"
 													stroke-linecap="round"
 													stroke-linejoin="round"
-													class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+													class="spin"
 												>
+													<path d="M21 12a9 9 0 1 1-6.219-8.56" />
+												</svg>
 											{:else}
 												<svg
 													xmlns="http://www.w3.org/2000/svg"
@@ -821,10 +822,11 @@
 													stroke-width="2"
 													stroke-linecap="round"
 													stroke-linejoin="round"
-													><polyline points="3 6 5 6 21 6" /><path
-														d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-													/></svg
 												>
+													<polyline points="3 6 5 6 21 6" /><path
+														d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+													/>
+												</svg>
 											{/if}
 										</button>
 									{/if}
@@ -848,9 +850,9 @@
 										<span class="cache-usage-label">Disk</span>
 									</div>
 									<div class="cache-usage-right">
-										<span class="cache-usage-value"
-											>{formatBytes(diskUsedBytes)} / {formatBytes(diskInfo.totalBytes)}</span
-										>
+										<span class="cache-usage-value">
+											{formatBytes(diskUsedBytes)} / {formatBytes(diskInfo.totalBytes)}
+										</span>
 									</div>
 								</div>
 								<div class="cache-usage-bar">
@@ -874,9 +876,9 @@
 						</div>
 						<div class="cache-usage-right">
 							<span class="cache-usage-value">{formatBytes(libraryUsage.video.usedBytes)}</span>
-							<span class="storage-count"
-								>{libraryUsage.video.count} file{libraryUsage.video.count !== 1 ? 's' : ''}</span
-							>
+							<span class="storage-count">
+								{libraryUsage.video.count} file{libraryUsage.video.count !== 1 ? 's' : ''}
+							</span>
 						</div>
 					</div>
 				</div>
@@ -889,9 +891,9 @@
 						</div>
 						<div class="cache-usage-right">
 							<span class="cache-usage-value">{formatBytes(libraryUsage.music.usedBytes)}</span>
-							<span class="storage-count"
-								>{libraryUsage.music.count} file{libraryUsage.music.count !== 1 ? 's' : ''}</span
-							>
+							<span class="storage-count">
+								{libraryUsage.music.count} file{libraryUsage.music.count !== 1 ? 's' : ''}
+							</span>
 						</div>
 					</div>
 				</div>
@@ -921,11 +923,11 @@
 				</svg>
 				<div class="warning-text">
 					<span class="warning-label">Warning: Disk space low</span>
-					<span class="warning-message"
-						>Your disk is over 80% full. Available: {formatBytes(diskInfo.availableBytes)} / Total: {formatBytes(
+					<span class="warning-message">
+						Your disk is over 80% full. Available: {formatBytes(diskInfo.availableBytes)} / Total: {formatBytes(
 							diskInfo.totalBytes,
-						)}</span
-					>
+						)}
+					</span>
 				</div>
 			</div>
 		{/if}
@@ -960,24 +962,30 @@
 						onclick={(e) => {
 							e.stopPropagation();
 							completedFilter = 'all';
-						}}>All</button
+						}}
 					>
+						All
+					</button>
 					<button
 						class="tab"
 						class:active={completedFilter === 'cache'}
 						onclick={(e) => {
 							e.stopPropagation();
 							completedFilter = 'cache';
-						}}>Cache</button
+						}}
 					>
+						Cache
+					</button>
 					<button
 						class="tab"
 						class:active={completedFilter === 'library'}
 						onclick={(e) => {
 							e.stopPropagation();
 							completedFilter = 'library';
-						}}>Library</button
+						}}
 					>
+						Library
+					</button>
 				</div>
 				{#if availableChannels.length > 1}
 					<FilterDropdown
@@ -1089,11 +1097,11 @@
 								dateTo = '';
 							}}
 						>
-							<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"
-								><path
+							<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor">
+								<path
 									d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
-								/></svg
-							>
+								/>
+							</svg>
 						</button>
 					{/if}
 				</div>
@@ -1118,11 +1126,11 @@
 						aria-label="Clear search"
 						onclick={() => (searchQuery = '')}
 					>
-						<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"
-							><path
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+							<path
 								d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
-							/></svg
-						>
+							/>
+						</svg>
 					</button>
 				{/if}
 			</div>

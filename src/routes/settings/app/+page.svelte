@@ -317,9 +317,9 @@
 					the value is never shown here — leave the box empty to keep it.
 				{:else}
 					Server-wide default proxy for yt-dlp traffic (downloads, metadata fetches, subscription
-					checks). Linked YouTube accounts can override it with their own proxy. Use <code
-						>socks5h</code
-					> to resolve DNS through the proxy too.
+					checks). Linked YouTube accounts can override it with their own proxy. Use <code>
+						socks5h
+					</code> to resolve DNS through the proxy too.
 				{/if}
 			</p>
 		{/if}
@@ -408,10 +408,11 @@
 				stroke-width="2"
 				stroke-linecap="round"
 				stroke-linejoin="round"
-				><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
-					points="17 8 12 3 7 8"
-				/><line x1="12" y1="3" x2="12" y2="15" /></svg
 			>
+				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
+					points="17 8 12 3 7 8"
+				/><line x1="12" y1="3" x2="12" y2="15" />
+			</svg>
 			{s.uploadingCookies ? 'Uploading...' : 'Upload cookies.txt'}
 			<input
 				type="file"
@@ -442,8 +443,10 @@
 			enabled, video IDs are sent to an external service (<a
 				href="https://returnyoutubedislike.com"
 				target="_blank"
-				rel="noopener noreferrer">returnyoutubedislike.com</a
-			>).
+				rel="noopener noreferrer"
+			>
+				returnyoutubedislike.com
+			</a>).
 		</p>
 	</div>
 </div>
@@ -710,9 +713,9 @@
 		<div class="rescan-results">
 			<div class="rescan-summary">
 				<span class="rescan-stat ok">{s.rescanReport.ok} OK</span>
-				<span class="rescan-stat" class:missing={s.rescanReport.missing.length > 0}
-					>{s.rescanReport.missing.length} missing</span
-				>
+				<span class="rescan-stat" class:missing={s.rescanReport.missing.length > 0}>
+					{s.rescanReport.missing.length} missing
+				</span>
 			</div>
 
 			{#if s.rescanReport.missing.length > 0}
@@ -1037,9 +1040,9 @@
 		<label for="authMode">Login Method</label>
 		<select id="authMode" bind:value={s.settings.authMode} disabled={!s.settings.oidcConfigured}>
 			{#if s.settings.oidcConfigured}
-				<option value="password" disabled={!s.settings.canUsePasswordOnly}
-					>Password Only{!s.settings.canUsePasswordOnly ? ' (no admin has a password)' : ''}</option
-				>
+				<option value="password" disabled={!s.settings.canUsePasswordOnly}>
+					Password Only{!s.settings.canUsePasswordOnly ? ' (no admin has a password)' : ''}
+				</option>
 				<option value="both">Password + {s.settings.oidcDisplayName || 'SSO'}</option>
 				<option value="oidc">{s.settings.oidcDisplayName || 'SSO'} Only</option>
 			{:else}
@@ -1103,10 +1106,11 @@
 				stroke-width="2"
 				stroke-linecap="round"
 				stroke-linejoin="round"
-				><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
-					points="7 10 12 15 17 10"
-				/><line x1="12" y1="15" x2="12" y2="3" /></svg
 			>
+				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
+					points="7 10 12 15 17 10"
+				/><line x1="12" y1="15" x2="12" y2="3" />
+			</svg>
 			{s.exportingConfig ? 'Exporting...' : 'Export Config'}
 		</button>
 		<p class="help-text">
@@ -1127,10 +1131,11 @@
 				stroke-width="2"
 				stroke-linecap="round"
 				stroke-linejoin="round"
-				><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
-					points="17 8 12 3 7 8"
-				/><line x1="12" y1="3" x2="12" y2="15" /></svg
 			>
+				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
+					points="17 8 12 3 7 8"
+				/><line x1="12" y1="3" x2="12" y2="15" />
+			</svg>
 			{s.importingConfig ? 'Reading...' : 'Import Config'}
 			<input
 				type="file"
@@ -1162,12 +1167,13 @@
 			stroke-width="2"
 			stroke-linecap="round"
 			stroke-linejoin="round"
-			><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline
+		>
+			<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline
 				points="14 2 14 8 20 8"
 			/><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline
 				points="10 9 9 9 8 9"
-			/></svg
-		>
+			/>
+		</svg>
 		API Documentation
 	</a>
 </div>

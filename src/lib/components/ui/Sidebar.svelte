@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { REPO_URL } from '$lib/extension-links';
 	import ExtensionMenu from '$lib/components/ExtensionMenu.svelte';
@@ -53,8 +53,8 @@
 	let systemItems = $derived(isAdmin ? [settingsItem, ...adminItems] : [settingsItem]);
 
 	function isActive(href: string): boolean {
-		if (href === '/') return $page.url.pathname === '/';
-		return $page.url.pathname === href || $page.url.pathname.startsWith(href + '/');
+		if (href === '/') return page.url.pathname === '/';
+		return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	}
 
 	const mobileItems: NavItem[] = [

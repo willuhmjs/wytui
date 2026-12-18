@@ -55,8 +55,8 @@
 	let ytdlpExtraFlagsText = $state('');
 	let saveTimeout: ReturnType<typeof setTimeout> | undefined;
 	let isAdmin = $derived(data.session?.user?.isAdmin ?? false);
-	import { page } from '$app/stores';
-	let activeTab = $derived($page.url.pathname.split('/').filter(Boolean).pop() || 'account');
+	import { page } from '$app/state';
+	let activeTab = $derived(page.url.pathname.split('/').filter(Boolean).pop() || 'account');
 	let activeSection = $state<string>('');
 
 	import { untrack } from 'svelte';
@@ -2984,8 +2984,10 @@
 				stroke="currentColor"
 				stroke-width="2"
 				stroke-linecap="round"
-				stroke-linejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg
+				stroke-linejoin="round"
 			>
+				<path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
+			</svg>
 		</a>
 		<div class="tabs">
 			<a
@@ -3119,21 +3121,21 @@
 						/>
 						{#if passwordForm.newPassword.length > 0}
 							<div class="password-suggestions">
-								<span class="suggestion" class:met={passwordForm.newPassword.length >= 8}
-									>8+ characters</span
-								>
-								<span class="suggestion" class:met={/[a-z]/.test(passwordForm.newPassword)}
-									>lowercase</span
-								>
-								<span class="suggestion" class:met={/[A-Z]/.test(passwordForm.newPassword)}
-									>uppercase</span
-								>
-								<span class="suggestion" class:met={/[0-9]/.test(passwordForm.newPassword)}
-									>number</span
-								>
-								<span class="suggestion" class:met={/[^a-zA-Z0-9]/.test(passwordForm.newPassword)}
-									>special character</span
-								>
+								<span class="suggestion" class:met={passwordForm.newPassword.length >= 8}>
+									8+ characters
+								</span>
+								<span class="suggestion" class:met={/[a-z]/.test(passwordForm.newPassword)}>
+									lowercase
+								</span>
+								<span class="suggestion" class:met={/[A-Z]/.test(passwordForm.newPassword)}>
+									uppercase
+								</span>
+								<span class="suggestion" class:met={/[0-9]/.test(passwordForm.newPassword)}>
+									number
+								</span>
+								<span class="suggestion" class:met={/[^a-zA-Z0-9]/.test(passwordForm.newPassword)}>
+									special character
+								</span>
 							</div>
 						{/if}
 					</div>
