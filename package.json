@@ -38,7 +38,7 @@
 		"@auth/sveltekit": "^1.11.3",
 		"@prisma/adapter-pg": "^7.10.1",
 		"@prisma/client": "^7.10.1",
-		"archiver": "^7.0.1",
+		"archiver": "^8.0.0",
 		"bcrypt": "^6.0.0",
 		"cron-parser": "^5.10.7",
 		"js-yaml": "^5.6.0",
